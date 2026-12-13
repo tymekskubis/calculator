@@ -23,8 +23,13 @@ submit the final CI run as a separate PDF or screenshot.
   README.md, REQUIREMENTS.md, requirements-dev.txt, run.sh, test_calculator.py
   
 - Feature branch and PR: [name, URL and saved PR file in evidence/]
+  coursework/s1-setup
+  https://github.com/tymekskubis/calculator/pull/7
+  evidence/s1-setup.pdf
 
 - Self-review: [what you checked in the diff and the outcome]
+  After running 'git diff main', I ensured that I have staged and commited the
+  correct files by checking the file names were not missing.
 
 ## 2. Test failure, diagnosis and fix
 
