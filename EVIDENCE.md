@@ -29,7 +29,12 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Self-review: [what you checked in the diff and the outcome]
   After running 'git diff main', I ensured that I have staged and commited the
-  correct files by checking the file names were not missing.
+  correct files by checking the names of the files with the one supplied for
+  the coursework. The contents of the files were double-checked to ensure
+  they were ready for merging.
+  
+  Logically, the evidence screenshot could not be committed alongside this push,
+  therefore, it will be included as the first commit of the next feature branch.
 
 ## 2. Test failure, diagnosis and fix
 
