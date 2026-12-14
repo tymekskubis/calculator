@@ -41,13 +41,46 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- *Requirement and retained test: [R number, test file/function]*
+  test file: test_batch_calculator.py
+  
+  R1: Successful Calculations
+  functions held under the following headers in the test file helped test this 
+  requirement
+  # ADDITION TESTS
+  # SUBTRACTION TESTS
+  # DIVISION
+  # MULTIPLICATION TESTS
+  
+  R2: Expected Errors
+  functions held under the following header in the test file helped test this 
+  requirement
+  # INVALID INPUT TESTS
+  
+- *Expected result and actual failure: [your explanation]*
+  The failure was due to 'NotImplementedError'. caused by the fact I created the
+  tests before completing the supplied stub in 'batch_calculator.py'. Assuming
+  that the stub was completed, and the calculator processed the inputs correctly,
+  valid inputs would result in "OK" status, the calculated number, and no error
+  message. For example, ("OK", "5.0", "") if 2 and 3 were added together.
+  On the other hand, any invalid inputs would result in "ERROR" status, no result,
+  and an error code. For example, ("ERROR", "", "DIVISION_BY_ZERO"") if 9 was
+  divided by 0.
+  
+- *Before/fix commits: [hashes]*
+
+- *Failing/passing local runs: [commands, outcomes and saved log paths]*
+  Failing Local Run
+  command: python3 -m pytest -v > evidence/local-before.txt 2>&1
+  outcome: all 16 batch tests failed, previous 6 calculator test cases passed
+  log: evidence/local-before.txt
+  
+- *Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]*
+
+- *CI diagnosis: [event, runner, job, failed step and useful log message]*
+
+- *Cause and implementation fix: [explain what changed and why]*
+
 
 ## 3. Repeatable checks and local hook
 
