@@ -1,0 +1,20 @@
+batch_calculator.py:21: NotImplementedError
+=========================== short test summary info ============================
+FAILED test_batch_calculator.py::test_batch_addition_negative - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_addition_decimal - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_addition - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_subtraction_negative - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_subtraction_decimal - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_subtraction - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_division_negative - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_division_decimal - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_division - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_multiplication_negative - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_multiplication_decimal - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_multiplication - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_division_by_zero - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_unknown_operator - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_invalid_number_empty - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_invalid_number_word - NotImplementedError: Complete process_calculation for the coursework
+========================= 16 failed, 6 passed in 0.10s =========================
+Error: Process completed with exit code 1.

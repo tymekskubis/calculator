@@ -68,6 +68,11 @@ missing feature is acceptable; retain the test in the final suite.
   divided by 0.
   
 - *Before/fix commits: [hashes]*
+  Before commit: cd6f4d5d23a6d4f5571af86073245d444b1f0878
+  (evidence/before-commit.txt)
+  
+  Fix commit:
+  (evidence/
 
 - *Failing/passing local runs: [commands, outcomes and saved log paths]*
   Failing Local Run
@@ -75,9 +80,31 @@ missing feature is acceptable; retain the test in the final suite.
   outcome: all 16 batch tests failed, previous 6 calculator test cases passed
   log: evidence/local-before.txt
   
+  Passing Local Run
+  command:
+  outcome:
+  log: 
+  
 - *Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]*
-
+  Failing CI runs
+  URL: https://github.com/tymekskubis/calculator/actions/runs/49356612468
+  Commit Hash: cd6f4d5d23a6d4f5571af86073245d444b1f0878
+  Log Excerpt: evidence/ci-before.txt
+  PDF: evidence/ci-before.pdf
+  
+  Passing CI runs
+  URL: 
+  Commit Hash: 
+  Log Excerpt: 
+  PDF: 
+  
 - *CI diagnosis: [event, runner, job, failed step and useful log message]*
+  event: push triggered the tests to run
+  runner: platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
+  job: test cases for calculator and batch_calculator
+  failed step: batch_calculator tests
+  useful log snippets: all failed tests have 'NotImplementedError'
+  
 
 - *Cause and implementation fix: [explain what changed and why]*
 
