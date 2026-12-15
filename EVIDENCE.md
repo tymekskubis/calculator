@@ -31,6 +31,10 @@ submit the final CI run as a separate PDF or screenshot.
   After running 'git diff main', I ensured that I have staged and commited the
   correct files by checking the names of the files and cross referencing with
   specification in the coursework guide
+  
+- STEP 4 PR AND MERGE
+- PR URL: https://github.com/tymekskubis/calculator/pull/9
+- PR PDF: evidence/s4-native-branches.pdf
 
 
 ## 2. Test failure, diagnosis and fix
