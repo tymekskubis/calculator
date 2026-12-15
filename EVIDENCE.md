@@ -36,6 +36,9 @@ submit the final CI run as a separate PDF or screenshot.
   Logically, the evidence screenshot could not be committed alongside this push,
   therefore, it will be included as the first commit of the next feature branch.
 
+
+
+
 ## 2. Test failure, diagnosis and fix
 
 Plan this before fixing the chosen missing requirement or defect. An initially
@@ -71,8 +74,8 @@ missing feature is acceptable; retain the test in the final suite.
   Before commit: cd6f4d5d23a6d4f5571af86073245d444b1f0878
   (evidence/before-commit.txt)
   
-  Fix commit:
-  (evidence/
+  Fix commit: abeaedaac74759395b42688c451e7693de313a57
+  (evidence/after-commit.txt)
 
 - *Failing/passing local runs: [commands, outcomes and saved log paths]*
   Failing Local Run
@@ -81,9 +84,9 @@ missing feature is acceptable; retain the test in the final suite.
   log: evidence/local-before.txt
   
   Passing Local Run
-  command:
-  outcome:
-  log: 
+  command: python3 -m pytest -v > evidence/local-after.txt 2>&1
+  outcome: all 16 batch tests passed alongside the 6 original calculator tests
+  log: evidence/local-after.txt
   
 - *Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]*
   Failing CI runs
@@ -93,20 +96,28 @@ missing feature is acceptable; retain the test in the final suite.
   PDF: evidence/ci-before.pdf
   
   Passing CI runs
-  URL: 
-  Commit Hash: 
-  Log Excerpt: 
-  PDF: 
+  URL: https://github.com/tymekskubis/calculator/actions/runs/49611691245
+  Commit Hash: abeaedaac74759395b42688c451e7693de313a57
+  Log Excerpt: evidence/ci-after.txt
+  PDF: evidence/ci-after.pdf
   
 - *CI diagnosis: [event, runner, job, failed step and useful log message]*
   event: push triggered the tests to run
   runner: platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
   job: test cases for calculator and batch_calculator
-  failed step: batch_calculator tests
+  failed step: all tests in batch_calculator; there was no functionality inside
+               batch_calculator.py, so the expected result could not be recieved
   useful log snippets: all failed tests have 'NotImplementedError'
   
 
 - *Cause and implementation fix: [explain what changed and why]*
+  As mentioned in the CI diagnosis, the reason for the test failures was the
+  fact that process_calculation() in batch_calculator.py was not yet implemented,
+  which resulted in the supplied stub returning 'NotImplementedError'. Therefore,
+  the fix for this was implementing the function according to the requirements,
+  which resulted in all 16 batch calculator tests to pass.
+
+
 
 
 ## 3. Repeatable checks and local hook
