@@ -29,14 +29,8 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Self-review: [what you checked in the diff and the outcome]
   After running 'git diff main', I ensured that I have staged and commited the
-  correct files by checking the names of the files with the one supplied for
-  the coursework. The contents of the files were double-checked to ensure
-  they were ready for merging.
-  
-  Logically, the evidence screenshot could not be committed alongside this push,
-  therefore, it will be included as the first commit of the next feature branch.
-
-
+  correct files by checking the names of the files and cross referencing with
+  specification in the coursework guide
 
 
 ## 2. Test failure, diagnosis and fix
@@ -133,10 +127,44 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- *Native normal/mixed runs: [commands and saved output/diagnostic paths]*
+  Normal Batch
+  command: python3 batch_runner.py data/normal.csv results.csv
+  terminal output: evidence/native-normal-output.txt
+  results file: evidence/results.csv
+  comparison: evidence/normal-result-vs-expected.png
+  
+  Mixed Batch
+  command: python3 batch_runner.py data/mixed.csv mixed-results.csv
+  terminal output: evidence/native-mixed-output.txt
+  results file: evidence/mixed-results.csv
+  comparison: evidence/mixed-result-vs-expected.png
+  
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
+
+- *Mixed-run interpretation: [summary, one error and later successful records]*
+  I ran the provided commands from the brief to run the native batch runs and 
+  recorded the terminal output. normal batch returned no standard error, only the 
+  standard output, which told me that all files were processed successfully. 
+  mixed batch returned a standard output telling me 8 records were processed, 
+  with 4 succeeding and 4 failing. standard error returned the failed records 
+  row number and error codes. It is worth noting that despite the errors, all
+  calculations were processed.
+  
+  I inspected the created files (results.csv and mixed-results.csv) and 
+  compared them to their respective expected results files (normal-expected.csv,
+  mixed-expected.csv) and in both cases the two files were exactly the same,
+  which showed that my process_calculation function in batch_calculator.py was
+  working correctly. Easy comparison can be seen in the provided screenshots
+  (normal-result-vs-expected.png and mixed-result-vs-expected.png).
+  
+  Specific Error case in Mixed Batch: "Record 4: UNKNOWN_OPERATION"
+  Checking 'data/mixed.csv' and navigating to row 5 (as row 1 is used as a header),
+  it is easy to see why the error was brought up. The test data provides the 
+  operation to be 'power', which does not match the four original functions
+  provided by calculator.py and therefore resulting in the UNKNOWN_OPERATION error.
+  
 - Python version and Docker environment: [what you used]
 
 ## 5. Container checks in CI during development
