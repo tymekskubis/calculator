@@ -36,18 +36,89 @@ submit the final CI run as a separate PDF or screenshot.
   Logically, the evidence screenshot could not be committed alongside this push,
   therefore, it will be included as the first commit of the next feature branch.
 
+
+
+
 ## 2. Test failure, diagnosis and fix
 
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- *Requirement and retained test: [R number, test file/function]*
+  test file: test_batch_calculator.py
+  
+  R1: Successful Calculations
+  functions held under the following headers in the test file helped test this 
+  requirement
+  # ADDITION TESTS
+  # SUBTRACTION TESTS
+  # DIVISION
+  # MULTIPLICATION TESTS
+  
+  R2: Expected Errors
+  functions held under the following header in the test file helped test this 
+  requirement
+  # INVALID INPUT TESTS
+  
+- *Expected result and actual failure: [your explanation]*
+  The failure was due to 'NotImplementedError'. caused by the fact I created the
+  tests before completing the supplied stub in 'batch_calculator.py'. Assuming
+  that the stub was completed, and the calculator processed the inputs correctly,
+  valid inputs would result in "OK" status, the calculated number, and no error
+  message. For example, ("OK", "5.0", "") if 2 and 3 were added together.
+  On the other hand, any invalid inputs would result in "ERROR" status, no result,
+  and an error code. For example, ("ERROR", "", "DIVISION_BY_ZERO"") if 9 was
+  divided by 0.
+  
+- *Before/fix commits: [hashes]*
+  Before commit: cd6f4d5d23a6d4f5571af86073245d444b1f0878
+  (evidence/before-commit.txt)
+  
+  Fix commit: abeaedaac74759395b42688c451e7693de313a57
+  (evidence/after-commit.txt)
+
+- *Failing/passing local runs: [commands, outcomes and saved log paths]*
+  Failing Local Run
+  command: python3 -m pytest -v > evidence/local-before.txt 2>&1
+  outcome: all 16 batch tests failed, previous 6 calculator test cases passed
+  log: evidence/local-before.txt
+  
+  Passing Local Run
+  command: python3 -m pytest -v > evidence/local-after.txt 2>&1
+  outcome: all 16 batch tests passed alongside the 6 original calculator tests
+  log: evidence/local-after.txt
+  
+- *Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]*
+  Failing CI runs
+  URL: https://github.com/tymekskubis/calculator/actions/runs/49356612468
+  Commit Hash: cd6f4d5d23a6d4f5571af86073245d444b1f0878
+  Log Excerpt: evidence/ci-before.txt
+  PDF: evidence/ci-before.pdf
+  
+  Passing CI runs
+  URL: https://github.com/tymekskubis/calculator/actions/runs/49611691245
+  Commit Hash: abeaedaac74759395b42688c451e7693de313a57
+  Log Excerpt: evidence/ci-after.txt
+  PDF: evidence/ci-after.pdf
+  
+- *CI diagnosis: [event, runner, job, failed step and useful log message]*
+  event: push triggered the tests to run
+  runner: platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
+  job: test cases for calculator and batch_calculator
+  failed step: all tests in batch_calculator; there was no functionality inside
+               batch_calculator.py, so the expected result could not be recieved
+  useful log snippets: all failed tests have 'NotImplementedError'
+  
+
+- *Cause and implementation fix: [explain what changed and why]*
+  As mentioned in the CI diagnosis, the reason for the test failures was the
+  fact that process_calculation() in batch_calculator.py was not yet implemented,
+  which resulted in the supplied stub returning 'NotImplementedError'. Therefore,
+  the fix for this was implementing the function according to the requirements,
+  which resulted in all 16 batch calculator tests to pass.
+
+
+
 
 ## 3. Repeatable checks and local hook
 
