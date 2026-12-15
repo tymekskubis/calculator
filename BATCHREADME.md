@@ -13,3 +13,14 @@ README.md, REQUIREMENTS.md, requirements-dev.txt, run.sh, test_calculator.py
 
 # Acknowledgement of Supplied Files
 batch_calculator.py, batch_runner.py, EVIDENCE.md, data/
+
+# Specification for process_calculation()
+
+The function must:
+
+- Trim whitespace from the operator and operands
+- convert operands into floats for operation to take place
+- go through "error checks" in this specific order: UNKNOWN_OPERATION,
+  INVALID_NUMBER, DIVISION_BY_ZERO
+- return first applicable error if an error is encountered during the error
+  check
