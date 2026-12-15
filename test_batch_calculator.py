@@ -21,19 +21,19 @@ def test_batch_addition():
 
 # SUBTRACTION TESTS
 def test_batch_subtraction_negative():
-        status, result, error_code = process_calculation("sub", "-4", "6")
+        status, result, error_code = process_calculation("subtract", "-4", "6")
         assert status == "OK"
         assert result == -10
         assert error_code == ""
 
 def test_batch_subtraction_decimal():
-        status, result, error_code = process_calculation("sub", "6.25", "4.5")
+        status, result, error_code = process_calculation("subtract", "6.25", "4.5")
         assert status == "OK"
         assert result == 1.75
         assert error_code == ""
 
 def test_batch_subtraction():
-        status, result, error_code = process_calculation("sub", "40", "60")
+        status, result, error_code = process_calculation("subtract", "40", "60")
         assert status == "OK"
         assert result == -20
         assert error_code == ""
