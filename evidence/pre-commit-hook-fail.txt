@@ -1,0 +1,51 @@
+# Intentionally broke one of the test cases in test_batch_calculator.py
+
+(sccm-4910) skubis@vdi-scc-sfl-034:~/h-drive/calculator$ git add test_batch_calculator.py 
+(sccm-4910) skubis@vdi-scc-sfl-034:~/h-drive/calculator$ git commit -m "Test Blocked Commit"
+============================================================== test session starts ===============================================================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/skubis/h-drive/calculator
+collected 22 items                                                                                                                               
+
+test_batch_calculator.py::test_batch_addition_negative PASSED                                                                              [  4%]
+test_batch_calculator.py::test_batch_addition_decimal PASSED                                                                               [  9%]
+test_batch_calculator.py::test_batch_addition PASSED                                                                                       [ 13%]
+test_batch_calculator.py::test_batch_subtraction_negative PASSED                                                                           [ 18%]
+test_batch_calculator.py::test_batch_subtraction_decimal PASSED                                                                            [ 22%]
+test_batch_calculator.py::test_batch_subtraction PASSED                                                                                    [ 27%]
+test_batch_calculator.py::test_batch_division_negative PASSED                                                                              [ 31%]
+test_batch_calculator.py::test_batch_division_decimal PASSED                                                                               [ 36%]
+test_batch_calculator.py::test_batch_division PASSED                                                                                       [ 40%]
+test_batch_calculator.py::test_batch_multiplication_negative PASSED                                                                        [ 45%]
+test_batch_calculator.py::test_batch_multiplication_decimal PASSED                                                                         [ 50%]
+test_batch_calculator.py::test_batch_multiplication FAILED                                                                                 [ 54%]
+test_batch_calculator.py::test_batch_division_by_zero PASSED                                                                               [ 59%]
+test_batch_calculator.py::test_batch_unknown_operator PASSED                                                                               [ 63%]
+test_batch_calculator.py::test_batch_invalid_number_empty PASSED                                                                           [ 68%]
+test_batch_calculator.py::test_batch_invalid_number_word PASSED                                                                            [ 72%]
+test_calculator.py::test_add PASSED                                                                                                        [ 77%]
+test_calculator.py::test_divide PASSED                                                                                                     [ 81%]
+test_calculator.py::test_subtract PASSED                                                                                                   [ 86%]
+test_calculator.py::test_multiply PASSED                                                                                                   [ 90%]
+test_calculator.py::test_add_negative PASSED                                                                                               [ 95%]
+test_calculator.py::test_CircleArea PASSED                                                                                                 [100%]
+
+==================================================================== FAILURES ====================================================================
+___________________________________________________________ test_batch_multiplication ____________________________________________________________
+
+    def test_batch_multiplication():
+            status, result, error_code = process_calculation("multiply", "40", "60")
+>           assert status == "ERROR"
+E           AssertionError: assert 'OK' == 'ERROR'
+E             
+E             - ERROR
+E             + OK
+
+test_batch_calculator.py:75: AssertionError
+============================================================ short test summary info =============================================================
+FAILED test_batch_calculator.py::test_batch_multiplication - AssertionError: assert 'OK' == 'ERROR'
+========================================================== 1 failed, 21 passed in 0.15s ==========================================================
+(sccm-4910) skubis@vdi-scc-sfl-034:~/h-drive/calculator$ echo $?
+1
+
