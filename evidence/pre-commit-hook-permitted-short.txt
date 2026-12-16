@@ -1,0 +1,7 @@
+=============================================================== 22 passed in 0.07s ===============================================================
+0
+[coursework/s5-script-hook fd532c0] Added some pre-commit hook failure evidence
+ 2 files changed, 71 insertions(+)
+ create mode 100644 evidence/pre-commit-hook-fail-short.txt
+ create mode 100644 evidence/pre-commit-hook-fail.txt
+

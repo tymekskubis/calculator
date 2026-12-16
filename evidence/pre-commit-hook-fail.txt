@@ -1,4 +1,5 @@
 # Intentionally broke one of the test cases in test_batch_calculator.py
+# pre-commit hash : e8a6eeae2d36dd09f87854f769e2bc1841d24ecd
 
 (sccm-4910) skubis@vdi-scc-sfl-034:~/h-drive/calculator$ git add test_batch_calculator.py 
 (sccm-4910) skubis@vdi-scc-sfl-034:~/h-drive/calculator$ git commit -m "Test Blocked Commit"
@@ -48,4 +49,7 @@ FAILED test_batch_calculator.py::test_batch_multiplication - AssertionError: ass
 ========================================================== 1 failed, 21 passed in 0.15s ==========================================================
 (sccm-4910) skubis@vdi-scc-sfl-034:~/h-drive/calculator$ echo $?
 1
+(sccm-4910) skubis@vdi-scc-sfl-034:~/h-drive/calculator$ git rev-parse HEAD
+e8a6eeae2d36dd09f87854f769e2bc1841d24ecd
+
 
