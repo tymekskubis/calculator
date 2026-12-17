@@ -1,0 +1,9 @@
+operation,a,b
+add,-2,1
+subtract,-3,2
+multiply,-4,3.5
+divide,-5,10
+power,5,5
+divide,10,0
+add,,2
+add,one,two

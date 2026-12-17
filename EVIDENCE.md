@@ -219,10 +219,47 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
+- *Checked-out source commit and CI run: [hash, URL and saved file in evidence/]*
+  hash: https://github.com/tymekskubis/calculator/actions/runs/50151630262/job/154650560058
+  URL: https://github.com/tymekskubis/calculator/actions/runs/50151630262/job/154650560058
+  PDF: s7-ci.pdf
+  log: evidence/s7-ci-log.txt
+  summary: evidence/s7-output.txt
+  results file: out/smoke-results.csv
+  
+- *Test gate, image build and smoke-test outcomes: [steps and results]*
+  './scripts/check.sh' runs first, running all test cases to ensure calculator
+  is working correctly. if all tests pass, the ci moves onto next step, otherwise,
+  CI fails.
+  
+  'podman build -t calculator:ci' builds an image on the checked out commit. This
+  happens after the test case check. If it builds successfully, ci moves onto next
+  step, otherwise ci fails.
+  
+  './scripts/smoke-check.sh calculator:ci' runs smoke test in a container. The
+  test checks to see if the input file is processed correctly, which is done by
+  checking the actual results with the expected results. if they are identical,
+  CI passes as there are no more jobs after this.
+
+- *Smoke fixture and expected-output check: [paths and what is asserted]*
+  smoke script: scripts/smoke-check.sh
+  smoke input: data/smoke.csv
+  expected smoke result for comparison: data/smoke-expected.csv
+  container output: out/smoke-results.csv
+  explanation: the smoke input file is processed into a results file (smoke.csv), 
+  which is checked against the expected output file (smoke-expected.csv). If files
+  are identical, the check passes and exits with code 0.
+
 - Failure handling: [why failed tests stop the build and wrong output fails CI]
+  Failed tests stop the build because workflow steps are sequential, with the build
+  task being right at the end. If any tasks (tests) fail, CI fails and the remaining
+  steps are not ran.
+  Wrong output fails CI as the smoke check explicitly checks to see that both
+  the calculated results and expected results are the same, which ends the task
+  with status 0, otherwise status 1 is returned and therefore CI fails as a task
+  has failed.
+
+
 
 ## 6. Reproduction notes
 
