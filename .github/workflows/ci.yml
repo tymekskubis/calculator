@@ -23,3 +23,7 @@ jobs:
         run: python -m pytest -v
       - name: run coursework check script
         run: ./scripts/check.sh
+      - name: build and tag container
+        run: docker build -t calculator:ci .
+      - name: run smoke and verify output
+        run: ./scripts/smoke-check.sh calculator:ci
