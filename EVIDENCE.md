@@ -121,10 +121,40 @@ missing feature is acceptable; retain the test in the final suite.
 ## 3. Repeatable checks and local hook
 
 - Common check script: [path and invocation used locally and in CI]
+  path: scripts/check.sh
+  invocation: ./scripts/check.sh
+  
 - Prerequisites and hook installation: [commands or README reference]
+  can be found under headers "Prerequisites" and "Set-up Instructions" in
+  BATCHREADME.md
+
 - Blocked commit attempt: [short transcript, base commit and working-tree state]
+  pre-commit hash: e8a6eeae2d36dd09f87854f769e2bc1841d24ecd
+  
+  transcripts: evidence/pre-commit-hook-fail.txt , 
+               evidence/pre-commit-hook-fail-short.txt
+  
+  working tree state (before and after failed commit)
+  Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   test_batch_calculator.py
+
+
 - Permitted commit after the fix: [short transcript and resulting hash]
+  resulting hash: fd532c0e636561cb430be53692df610cb20ff091
+  short transcript: evidence/pre-commit-hook-permitted-short.txt
+
 - Hook limitations and independent CI checks: [your explanation]
+  Hooks enable fast feedback to the programmer while the context of the changes
+  are still fresh in the mind, preventing situations where the programmer loses
+  track of what they were doing. However, the hook can be bypassed by deleting/
+  editing it, or using '--no-very' when commiting a change.
+  
+  Independent CI checks run even if the hook installation is "forgotten" or they
+  are tampered with and '--no-verify' has no effect on them. CI also runs
+  checks in a clean, runner environment meaning that all dependencies are
+  present and results depend purely on the code.
+
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.

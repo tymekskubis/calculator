@@ -1,0 +1,20 @@
+# pre-commit hash: e8a6eeae2d36dd09f87854f769e2bc1841d24ecd
+==================================================================== FAILURES ====================================================================
+___________________________________________________________ test_batch_multiplication ____________________________________________________________
+
+    def test_batch_multiplication():
+            status, result, error_code = process_calculation("multiply", "40", "60")
+>           assert status == "ERROR"
+E           AssertionError: assert 'OK' == 'ERROR'
+E             
+E             - ERROR
+E             + OK
+
+test_batch_calculator.py:75: AssertionError
+============================================================ short test summary info =============================================================
+FAILED test_batch_calculator.py::test_batch_multiplication - AssertionError: assert 'OK' == 'ERROR'
+========================================================== 1 failed, 21 passed in 0.15s ==========================================================
+(sccm-4910) skubis@vdi-scc-sfl-034:~/h-drive/calculator$ echo $?
+1
+(sccm-4910) skubis@vdi-scc-sfl-034:~/h-drive/calculator$ git rev-parse HEAD
+e8a6eeae2d36dd09f87854f769e2bc1841d24ecd

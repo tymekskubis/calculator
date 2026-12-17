@@ -24,3 +24,23 @@ The function must:
   INVALID_NUMBER, DIVISION_BY_ZERO
 - return first applicable error if an error is encountered during the error
   check
+  
+# Prerequisites
+- git
+- bash
+- python3
+- pytest
+
+# Set-up Instructions
+- Activate virtual environment
+source /opt/python-venv/sccm-4910/bin/activate
+
+- Install dependencies (if not already present)
+python3 -m pip install -r requirements-dev.txt
+
+- Ensure check script is executable
+chmod +x scripts/check.sh
+
+- Enable pre-commit hook by transferring it to .git folder; allow execution 
+cp hooks/pre-commit .git/hooks/pre-commit
+chmod +x hooks/pre-commit .git/hooks/pre-commit
