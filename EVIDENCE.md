@@ -174,8 +174,17 @@ commit attempt has no new commit hash; identify its base commit and changes.
   results file: evidence/mixed-results.csv
   comparison: evidence/mixed-result-vs-expected.png
   
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
+- *Container build/run commands and image tag: [README reference or commands]*
+  podman build -t coursework:s6
+  podman run --rm -v "$(pwd)/out:/out" coursework:s6 python3 batch_runner.py normal.csv /out/podman-normal-results.csv
+  podman run --rm -v "$(pwd)/out:/out" coursework:s6 python3 batch_runner.py mixed.csv /out/podman-mixed-results.csv > out/podman-mixed-summary.txt 2>&1
+
+
+- *Input/output transfer: [how files enter and leave the container]*
+  when built, input files are copied from the data/ folder into the image
+  (COPY data/ . (Dockerfile))
+  when ran, output result and summary (stderr, stdout) files are sent to a folder outside the container
+  (-v "$(pwd)/out:/out")
 
 - *Mixed-run interpretation: [summary, one error and later successful records]*
   I ran the provided commands from the brief to run the native batch runs and 
@@ -199,7 +208,14 @@ commit attempt has no new commit hash; identify its base commit and changes.
   operation to be 'power', which does not match the four original functions
   provided by calculator.py and therefore resulting in the UNKNOWN_OPERATION error.
   
-- Python version and Docker environment: [what you used]
+  Running the tests in a docker build also results in the same results. These
+  results can be found in out/podman-normal-results.csv , 
+  out/podman-mixed-results.csv , and the standard output and errors can be 
+  viewed in out/podman-mixed-summary.txt
+  
+- *Python version and Docker environment: [what you used]*
+  podman version 4.9.3
+  Python 3.12.3
 
 ## 5. Container checks in CI during development
 

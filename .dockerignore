@@ -1,0 +1,11 @@
+.git
+.gitignore
+.github
+
+evidence/
+
+__pycache__/
+*.pyc
+.env
+.venv/
+.pytest_cache/
