@@ -1,0 +1,7 @@
+Run ./scripts/smoke-check.sh calculator:ci
+Record 5: UNKNOWN_OPERATION
+Record 6: DIVISION_BY_ZERO
+Record 7: INVALID_NUMBER
+Record 8: INVALID_NUMBER
+Processed 8 records: 4 succeeded, 4 failed.
+0 Smoke check passed: results match expected

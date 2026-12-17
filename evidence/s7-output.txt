@@ -1,0 +1,11 @@
+# extracted from ci log
+# identical to output in local test
+
+Record 5: UNKNOWN_OPERATION
+Record 6: DIVISION_BY_ZERO
+Record 7: INVALID_NUMBER
+Record 8: INVALID_NUMBER
+Processed 8 records: 4 succeeded, 4 failed.
+
+# first 4 lines are stderr
+# last line is stdout
