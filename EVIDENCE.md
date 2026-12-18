@@ -18,16 +18,16 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit: d280210f52df6e32799213b1775bae63ef590b21
 
-- Reused lab files, tests and examples: [identify and acknowledge]
+- *Reused lab files, tests and examples: *
   calculator.py, check.sh, Dockerfile, exam.uraz, keep-demo.log, math_exam.py, 
   README.md, REQUIREMENTS.md, requirements-dev.txt, run.sh, test_calculator.py
   
-- Feature branch and PR: [name, URL and saved PR file in evidence/]
+- *Feature branch and PR: *
   coursework/s1-setup
   https://github.com/tymekskubis/calculator/pull/7
   evidence/s1-setup.pdf
 
-- Self-review: [what you checked in the diff and the outcome]
+- *Self-review: *
   After running 'git diff main', I ensured that I have staged and commited the
   correct files by checking the names of the files and cross referencing with
   specification in the coursework guide
@@ -42,7 +42,7 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- *Requirement and retained test: [R number, test file/function]*
+- *Requirement and retained test: *
   test file: test_batch_calculator.py
   
   R1: Successful Calculations
@@ -58,7 +58,7 @@ missing feature is acceptable; retain the test in the final suite.
   requirement
   # INVALID INPUT TESTS
   
-- *Expected result and actual failure: [your explanation]*
+- *Expected result and actual failure: *
   The failure was due to 'NotImplementedError'. caused by the fact I created the
   tests before completing the supplied stub in 'batch_calculator.py'. Assuming
   that the stub was completed, and the calculator processed the inputs correctly,
@@ -68,14 +68,14 @@ missing feature is acceptable; retain the test in the final suite.
   and an error code. For example, ("ERROR", "", "DIVISION_BY_ZERO"") if 9 was
   divided by 0.
   
-- *Before/fix commits: [hashes]*
+- *Before/fix commits: *
   Before commit: cd6f4d5d23a6d4f5571af86073245d444b1f0878
   (evidence/before-commit.txt)
   
   Fix commit: abeaedaac74759395b42688c451e7693de313a57
   (evidence/after-commit.txt)
 
-- *Failing/passing local runs: [commands, outcomes and saved log paths]*
+- *Failing/passing local runs: *
   Failing Local Run
   command: python3 -m pytest -v > evidence/local-before.txt 2>&1
   outcome: all 16 batch tests failed, previous 6 calculator test cases passed
@@ -86,7 +86,7 @@ missing feature is acceptable; retain the test in the final suite.
   outcome: all 16 batch tests passed alongside the 6 original calculator tests
   log: evidence/local-after.txt
   
-- *Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]*
+- *Failing/passing CI runs: *
   Failing CI runs
   URL: https://github.com/tymekskubis/calculator/actions/runs/49356612468
   Commit Hash: cd6f4d5d23a6d4f5571af86073245d444b1f0878
@@ -99,7 +99,7 @@ missing feature is acceptable; retain the test in the final suite.
   Log Excerpt: evidence/ci-after.txt
   PDF: evidence/ci-after.pdf
   
-- *CI diagnosis: [event, runner, job, failed step and useful log message]*
+- *CI diagnosis: *
   event: push triggered the tests to run
   runner: platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
   job: test cases for calculator and batch_calculator
@@ -108,7 +108,7 @@ missing feature is acceptable; retain the test in the final suite.
   useful log snippets: all failed tests have 'NotImplementedError'
   
 
-- *Cause and implementation fix: [explain what changed and why]*
+- *Cause and implementation fix: *
   As mentioned in the CI diagnosis, the reason for the test failures was the
   fact that process_calculation() in batch_calculator.py was not yet implemented,
   which resulted in the supplied stub returning 'NotImplementedError'. Therefore,
@@ -120,11 +120,11 @@ missing feature is acceptable; retain the test in the final suite.
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
+- *Common check script: *
   path: scripts/check.sh
   invocation: ./scripts/check.sh
   
-- Prerequisites and hook installation: [commands or README reference]
+- *Prerequisites and hook installation: *
   can be found under headers "Prerequisites" and "Set-up Instructions" in
   BATCHREADME.md
 
@@ -140,11 +140,11 @@ missing feature is acceptable; retain the test in the final suite.
 	modified:   test_batch_calculator.py
 
 
-- Permitted commit after the fix: [short transcript and resulting hash]
+- *Permitted commit after the fix: *
   resulting hash: fd532c0e636561cb430be53692df610cb20ff091
   short transcript: evidence/pre-commit-hook-permitted-short.txt
 
-- Hook limitations and independent CI checks: [your explanation]
+- *Hook limitations and independent CI checks: *
   Hooks enable fast feedback to the programmer while the context of the changes
   are still fresh in the mind, preventing situations where the programmer loses
   track of what they were doing. However, the hook can be bypassed by deleting/
@@ -161,7 +161,7 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- *Native normal/mixed runs: [commands and saved output/diagnostic paths]*
+- *Native normal/mixed runs: *
   Normal Batch
   command: python3 batch_runner.py data/normal.csv results.csv
   terminal output: evidence/native-normal-output.txt
@@ -174,19 +174,19 @@ commit attempt has no new commit hash; identify its base commit and changes.
   results file: evidence/mixed-results.csv
   comparison: evidence/mixed-result-vs-expected.png
   
-- *Container build/run commands and image tag: [README reference or commands]*
+- *Container build/run commands and image tag: *
   podman build -t coursework:s6
   podman run --rm -v "$(pwd)/out:/out" coursework:s6 python3 batch_runner.py normal.csv /out/podman-normal-results.csv
   podman run --rm -v "$(pwd)/out:/out" coursework:s6 python3 batch_runner.py mixed.csv /out/podman-mixed-results.csv > out/podman-mixed-summary.txt 2>&1
 
 
-- *Input/output transfer: [how files enter and leave the container]*
+- *Input/output transfer: *
   when built, input files are copied from the data/ folder into the image
   (COPY data/ . (Dockerfile))
   when ran, output result and summary (stderr, stdout) files are sent to a folder outside the container
   (-v "$(pwd)/out:/out")
 
-- *Mixed-run interpretation: [summary, one error and later successful records]*
+- *Mixed-run interpretation: *
   I ran the provided commands from the brief to run the native batch runs and 
   recorded the terminal output. normal batch returned no standard error, only the 
   standard output, which told me that all files were processed successfully. 
@@ -213,13 +213,13 @@ commit attempt has no new commit hash; identify its base commit and changes.
   out/podman-mixed-results.csv , and the standard output and errors can be 
   viewed in out/podman-mixed-summary.txt
   
-- *Python version and Docker environment: [what you used]*
+- *Python version and Docker environment: *
   podman version 4.9.3
   Python 3.12.3
 
 ## 5. Container checks in CI during development
 
-- *Checked-out source commit and CI run: [hash, URL and saved file in evidence/]*
+- *Checked-out source commit and CI run: *
   hash: https://github.com/tymekskubis/calculator/actions/runs/50151630262/job/154650560058
   URL: https://github.com/tymekskubis/calculator/actions/runs/50151630262/job/154650560058
   PDF: s7-ci.pdf
@@ -227,7 +227,7 @@ commit attempt has no new commit hash; identify its base commit and changes.
   summary: evidence/s7-output.txt
   results file: out/smoke-results.csv
   
-- *Test gate, image build and smoke-test outcomes: [steps and results]*
+- *Test gate, image build and smoke-test outcomes: *
   './scripts/check.sh' runs first, running all test cases to ensure calculator
   is working correctly. if all tests pass, the ci moves onto next step, otherwise,
   CI fails.
@@ -241,7 +241,7 @@ commit attempt has no new commit hash; identify its base commit and changes.
   checking the actual results with the expected results. if they are identical,
   CI passes as there are no more jobs after this.
 
-- *Smoke fixture and expected-output check: [paths and what is asserted]*
+- *Smoke fixture and expected-output check: *
   smoke script: scripts/smoke-check.sh
   smoke input: data/smoke.csv
   expected smoke result for comparison: data/smoke-expected.csv
@@ -250,7 +250,7 @@ commit attempt has no new commit hash; identify its base commit and changes.
   which is checked against the expected output file (smoke-expected.csv). If files
   are identical, the check passes and exits with code 0.
 
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- *Failure handling: *
   Failed tests stop the build because workflow steps are sequential, with the build
   task being right at the end. If any tasks (tests) fail, CI fails and the remaining
   steps are not ran.
@@ -263,9 +263,19 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- *Checkout tested during development:*
+  hash: bbad4196bc28e64318b80fa4daafe09c0e665a6e
+
+- *Documented setup and commands tried:*
+  (Inside README.md and BATCHREADME.md)
+  Step-by-Step Instructions Header: "Result Reproduction Steps" 
+  Commands Header: "Quick Command References"
+
+- *Outcome and any limitations: *
+  I checked to see if everything was working on a clone. I ran the commands
+  which can be found in the reference in the header above, which allowed me to
+  compared existing results in 'out/' to the freshly calculated results in 'cloneOut/'.
+  This, alongside the CI check, proved that the steps work in a clone.
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
